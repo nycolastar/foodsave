@@ -1,0 +1,678 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --green:       #2E7D32;
+    --green-dark:  #1B5E20;
+    --green-mid:   #388E3C;
+    --green-light: #C8E6C9;
+    --mint:        #F0F7EE;
+    --orange:      #F5A100;
+    --orange-dark: #D98F00;
+    --white:       #ffffff;
+    --text:        #1C2B1E;
+    --text-muted:  #5A7060;
+    --border:      #DDE8DC;
+    --gray-input:  #E8E8E8;
+    --radius:      14px;
+    --radius-sm:   8px;
+    --shadow-md:   0 6px 24px rgba(0,0,0,0.12);
+}
+
+body {
+    font-family: 'Nunito', 'Inter', sans-serif;
+    background: var(--mint);
+    color: var(--text);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ── LOGO ── */
+.logo-food { color: var(--orange); }
+.logo-save { color: var(--green); }
+
+/* ── NAVBAR ── */
+.navbar {
+    background: var(--green);
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+}
+.navbar .logo {
+    font-size: 22px;
+    font-weight: 900;
+    color: white;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+.navbar .logo span.food { color: var(--orange); }
+.navbar .logo span.save { color: white; }
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+}
+.nav-links a {
+    color: rgba(255,255,255,0.80);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: color 0.2s;
+    padding-bottom: 3px;
+}
+.nav-links a:hover { color: white; }
+.nav-links a.active {
+    color: white;
+    border-bottom: 2.5px solid var(--orange);
+}
+
+/* ── SWITCH BUTTONS ── */
+.switch {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.switch button {
+    padding: 13px 40px;
+    border: none;
+    border-radius: 25px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: 'Nunito', sans-serif;
+    background: var(--gray-input);
+    color: var(--text-muted);
+}
+.switch button.active-restaurante {
+    background: var(--green);
+    color: white;
+}
+.switch button.active-ong {
+    background: var(--orange);
+    color: white;
+}
+
+/* ── FORM GRID ── */
+.form-section {
+    background: var(--white);
+    padding: 28px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 15px;
+}
+.field {
+    display: flex;
+    flex-direction: column;
+}
+label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 5px;
+}
+.required { color: #c0392b; }
+
+input, select {
+    padding: 11px 13px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--gray-input);
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    transition: background 0.2s, outline 0.2s;
+    outline: 2px solid transparent;
+}
+input:focus, select:focus {
+    outline: 2px solid var(--green);
+    background: white;
+}
+input::placeholder { color: #aaa; }
+
+.col-12 { grid-column: span 12; }
+.col-8  { grid-column: span 8; }
+.col-6  { grid-column: span 6; }
+.col-4  { grid-column: span 4; }
+.col-3  { grid-column: span 3; }
+.col-2  { grid-column: span 2; }
+
+/* ── BUTTON ── */
+.btn-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+.btn-cadastrar {
+    background: var(--orange);
+    color: white;
+    border: none;
+    padding: 14px 48px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.3px;
+}
+.btn-cadastrar:hover  { background: var(--orange-dark); }
+.btn-cadastrar:active { transform: scale(0.98); }
+
+/* ── SECTION TITLE ── */
+.section-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin: 20px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    grid-column: span 12;
+}
+
+/* ── TOAST ── */
+.toast-global {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--green);
+    color: white;
+    padding: 13px 28px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: var(--shadow-md);
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.35s, transform 0.35s;
+    pointer-events: none;
+    white-space: nowrap;
+}
+.toast-global.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 768px) {
+    .grid { grid-template-columns: 1fr; }
+    .col-12,.col-8,.col-6,.col-4,.col-3,.col-2 { grid-column: span 1; }
+    .navbar { padding: 0 16px; }
+    .nav-links { gap: 16px; }
+}
+.navbar .btn-nav-cadastrar {
+    background: #76a57c; /* Um tom de verde médio suave como na imagem */
+    color: white;
+    padding: 8px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.navbar .btn-nav-cadastrar:hover {
+    background: var(--green-dark);
+}
+
+/* ── HERO SECTION (CONTEÚDO PRINCIPAL) ── */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 24px;
+    color: var(--text-muted);
+    margin-bottom: 60px;
+}
+
+/* ── BOTÕES DE ESCOLHA (RESTAURANTE / ONG) ── */
+.hero-cta {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 80px;
+}
+
+.card-btn {
+    width: 440px;
+    height: 120px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: white;
+    font-size: 28px;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.card-btn:hover { transform: translateY(-5px); }
+
+/* Cores específicas usando suas variáveis */
+.card-btn.restaurante { background-color: var(--green-mid); }
+.card-btn.ong { background-color: var(--orange); }
+
+/* Faixa escura na parte de baixo do botão */
+.card-btn::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 35px;
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.card-btn span {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-sobre {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 34px;
+    color: var(--green-dark);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 900;
+    border: 2px solid var(--green-light);
+    background: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    box-shadow: 0 4px 14px rgba(46, 125, 50, 0.10);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-sobre:hover {
+    transform: translateY(-2px);
+    border-color: var(--green);
+    box-shadow: 0 8px 20px rgba(46, 125, 50, 0.16);
+}
+
+.btn-sobre .material-symbols-outlined {
+    font-size: 20px;
+}
+
+/* ── CARDS DE ESTATÍSTICAS ── */
+.stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    background-color: #C9EDE3; /* Cor verde água clara da imagem */
+    width: 260px;
+    padding: 30px 20px;
+    border-radius: 4px; /* Mais quadrado como na imagem */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-box h2 {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--text);
+    margin: 0;
+}
+
+.stat-box h2 span {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.stat-box p {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text);
+}
+
+/* Responsividade para celulares */
+@media (max-width: 900px) {
+    .hero-cta { flex-direction: column; align-items: center; }
+    .card-btn { width: 100%; max-width: 400px; }
+    .hero h1 { font-size: 32px; }
+}
+
+/* ───────────────── PAGE LAYOUT ───────────────── */
+
+.page-wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 36px 20px 48px;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 860px;
+}
+
+.form-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 28px;
+    color: var(--text);
+}
+
+/* ───────────────── DIVIDER ───────────────── */
+
+.divider-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin: 24px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* ───────────────── ONG ACTIVE BUTTON ───────────────── */
+
+.switch button.active-ong {
+    background: var(--orange);
+    color: white;
+}
+
+
+/* ───────────────── MODAL SUCESSO / ERRO ───────────────── */
+
+.modal-sucesso,
+.modal-erro {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.5);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 99999;
+
+}
+
+.modal-box {
+
+    background: white;
+
+    width: 350px;
+    max-width: calc(100% - 32px);
+
+    padding: 35px;
+
+    border-radius: 20px;
+
+    text-align: center;
+    position: relative;
+
+    animation: aparecer .25s ease;
+
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #777;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+}
+
+.modal-close:hover {
+    background: #f2f2f2;
+    color: #222;
+}
+
+.modal-close .material-symbols-outlined {
+    font-size: 22px;
+}
+
+.modal-box .icon {
+
+    width: 80px;
+    height: 80px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+
+    font-size: 40px;
+
+    margin: 0 auto 20px auto;
+
+}
+
+.modal-box .icon .material-symbols-outlined {
+    font-size: 42px;
+}
+
+.modal-box h2 {
+    margin: 0 0 10px;
+}
+
+.modal-box p {
+    margin: 0;
+    line-height: 1.45;
+}
+
+.modal-box.sucesso .icon {
+
+    background: #22c55e;
+
+}
+
+.modal-box.erro .icon {
+
+    background: #ef4444;
+
+}
+
+.modal-box.sucesso h2 {
+
+    color: #22c55e;
+
+}
+
+.modal-box.erro h2 {
+
+    color: #ef4444;
+
+}
+
+@keyframes aparecer {
+
+    from {
+
+        opacity: 0;
+        transform: scale(.8);
+
+    }
+
+    to {
+
+        opacity: 1;
+        transform: scale(1);
+
+    }
+
+}
+
+/* ───────────────── nav por sessão ───────────────── */
+.user-menu {
+    position: relative;
+}
+
+.user-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.user-btn .material-symbols-outlined {
+    font-size: 42px;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background: white;
+    min-width: 220px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+    display: none;
+    flex-direction: column;
+
+    z-index: 999;
+}
+
+.user-dropdown.active {
+    display: flex;
+}
+
+.user-info {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+
+.user-info small {
+    color: #666;
+    margin-top: 5px;
+}
+
+.user-dropdown a {
+    padding: 14px 15px;
+    text-decoration: none;
+    color: #333;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    transition: 0.2s;
+}
+
+.user-dropdown a:hover {
+    background: #f5f5f5;
+}
+
+.logout-btn {
+    color: #d11a2a !important;
+}
+
+/* ───────────────── sobre ───────────────── */
+
+.about-section {
+    width: 100%;
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+    scroll-margin-top: 80px;
+}
+
+.about-section:focus {
+    outline: none;
+}
+
+.about-section:target .about-container {
+    border-color: var(--green-light);
+    box-shadow: 0 8px 28px rgba(46, 125, 50, 0.14);
+}
+
+.about-container {
+    max-width: 900px;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.about-container h2 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #222;
+}
+
+.about-container p {
+    margin-bottom: 20px;
+    line-height: 1.8;
+    color: #555;
+    font-size: 1.05rem;
+}
