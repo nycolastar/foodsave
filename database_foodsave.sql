@@ -18,7 +18,8 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Banco de dados: `database_foodsave`
+-- Banco de dados: selecione no phpMyAdmin o banco criado no painel da hospedagem antes de importar.
+-- Em hospedagens compartilhadas, normalmente nao e permitido criar/selecionar o banco por SQL.
 --
 
 -- --------------------------------------------------------
@@ -26,10 +27,6 @@ SET time_zone = "+00:00";
 --
 -- Estrutura para tabela `cadastrar_alimento`
 --
-CREATE DATABASE IF NOT EXISTS database_foodsave;
-
-USE database_foodsave;
-
 CREATE TABLE `cadastrar_alimento` (
   `id` int(11) NOT NULL,
   `restaurante_id` int(11) NOT NULL,

@@ -3,6 +3,12 @@ require_once 'config.php';
 
 $pdo = mysql_pdo_conn();
 
+function redirectBack($fallback = 'index.php') {
+    $referer = $_SERVER['HTTP_REFERER'] ?? $fallback;
+    header('Location: ' . $referer);
+    exit;
+}
+
 function redirectIfNotLogged() {
     if (!isset($_SESSION['id'])) {
         header('Location: home.php');
@@ -204,8 +210,7 @@ if(isset($_POST['action']) && $_POST['action'] == 'cadastroONG') {
         if($res || $res2) {
             $_SESSION['erro'] = 'duplicado';
             unset($_SESSION['sucesso']);
-            header('Location: ' . $_SERVER['HTTP_REFERER']);
-            exit;
+            redirectBack('cadastro-ong.php');
         }
 
         //
@@ -238,13 +243,11 @@ if(isset($_POST['action']) && $_POST['action'] == 'cadastroONG') {
         ]);
         $_SESSION['sucesso'] = 'cadastro';
         unset($_SESSION['erro']);
-        header('Location: ' . $_SERVER['HTTP_REFERER']);
-        exit;
+        redirectBack('cadastro-ong.php');
     } catch(PDOException $e) {
         $_SESSION['erro'] = 'errocad';
         unset($_SESSION['sucesso']);
-        header('Location: ' . $_SERVER['HTTP_REFERER']);
-        exit;
+        redirectBack('cadastro-ong.php');
     }
 
 }
@@ -300,8 +303,7 @@ if(isset($_POST['action']) && $_POST['action'] == 'cadastroRES') {
         if($res || $res2) {
             $_SESSION['erro'] = 'duplicado';
             unset($_SESSION['sucesso']);
-            header('Location: ' . $_SERVER['HTTP_REFERER']);
-            exit;
+            redirectBack('cadastro-restaurante.php');
         }
 
         //
@@ -334,13 +336,11 @@ if(isset($_POST['action']) && $_POST['action'] == 'cadastroRES') {
         ]);
         $_SESSION['sucesso'] = 'cadastro';
         unset($_SESSION['erro']);
-        header('Location: ' . $_SERVER['HTTP_REFERER']);
-        exit;
+        redirectBack('cadastro-restaurante.php');
     } catch(PDOException $e) {
         $_SESSION['erro'] = 'errocad';
         unset($_SESSION['sucesso']);
-        header('Location: ' . $_SERVER['HTTP_REFERER']);
-        exit;
+        redirectBack('cadastro-restaurante.php');
     }
 
 }
@@ -374,8 +374,7 @@ if(isset($_POST['action']) && $_POST['action'] == 'login') {
         } else {
             $_SESSION['erro'] = 'loginsenha';
             unset($_SESSION['sucesso']);
-            header('Location: ' . $_SERVER['HTTP_REFERER']);
-            exit;
+            redirectBack('index.php');
         }
     }
 
@@ -401,8 +400,7 @@ if(isset($_POST['action']) && $_POST['action'] == 'login') {
         } else {
             $_SESSION['erro'] = 'loginsenha';
             unset($_SESSION['sucesso']);
-            header('Location: ' . $_SERVER['HTTP_REFERER']);
-            exit;
+            redirectBack('index.php');
         }
     }
 
@@ -412,8 +410,7 @@ if(isset($_POST['action']) && $_POST['action'] == 'login') {
 
     $_SESSION['erro'] = 'loginemail';
     unset($_SESSION['sucesso']);
-    header('Location: ' . $_SERVER['HTTP_REFERER']);
-    exit;
+    redirectBack('index.php');
 
 }
 
